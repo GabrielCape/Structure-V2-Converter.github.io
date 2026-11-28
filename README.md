@@ -29,8 +29,7 @@ available. Conversion processes structures sequentially to reduce memory usage.
 Use **Choose folder** or drag folders onto the drop area to find .mcstructure
 files in all subfolders. After conversion, **Download ZIP** includes the original
 folder paths and other files, with the .mcstructure files replaced by their v2
-versions. Empty subfolders are preserved when the browser exposes them through
-drag and drop or its directory picker. The ZIP is available once all structures
+versions. Drag and drop the folder to preserve empty subfolders. The ZIP is available once all structures
 convert successfully. A ZIP can hold up to 65,534 entries and must be smaller
 than 4 GiB.
 

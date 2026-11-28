@@ -11,7 +11,7 @@ const selection = document.querySelector('#selection');
 const status = document.querySelector('#status');
 const dropzone = document.querySelector('#dropzone');
 const supported = typeof Worker !== 'undefined' && typeof CompressionStream !== 'undefined' && typeof DecompressionStream !== 'undefined';
-const canChooseFolder = typeof window.showDirectoryPicker === 'function' || 'webkitdirectory' in folderInput;
+const canChooseFolder = 'webkitdirectory' in folderInput;
 const human = bytes => (bytes / 1024).toLocaleString('en', { maximumFractionDigits: 1 }) + ' KiB';
 const isStructure = entry => entry.file && /\.mcstructure$/i.test(entry.file.name);
 let batch = null, urls = [], busy = false, scanning = false, cancelled = false, job = null;
@@ -84,17 +84,6 @@ async function scanFolder(readEntries) {
   }
 }
 
-async function walkHandle(handle, path, entries) {
-  if (handle.kind === 'file') {
-    entries.push({ path, file: await handle.getFile() });
-    return;
-  }
-  entries.push({ path });
-  for await (const child of handle.values()) {
-    await walkHandle(child, path + '/' + child.name, entries);
-  }
-}
-
 async function walkDropEntry(entry, path, entries) {
   if (entry.isFile) {
     const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
@@ -121,25 +110,7 @@ folderInput.onchange = () => {
   folderInput.value = '';
 };
 
-folderButton.onclick = async () => {
-  if (typeof window.showDirectoryPicker !== 'function') {
-    folderInput.click();
-    return;
-  }
-  let handle;
-  try {
-    handle = await window.showDirectoryPicker({ mode: 'read' });
-  } catch (error) {
-    if (error.name === 'SecurityError' && 'webkitdirectory' in folderInput) folderInput.click();
-    else if (error.name !== 'AbortError') status.textContent = 'Could not open the folder picker. ' + error.message;
-    return;
-  }
-  await scanFolder(async () => {
-    const entries = [];
-    await walkHandle(handle, handle.name, entries);
-    return entries;
-  });
-};
+folderButton.onclick = () => folderInput.click();
 
 dropzone.addEventListener('dragover', event => {
   event.preventDefault();
