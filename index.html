@@ -8,6 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>MCStructure · Bedrock Converter</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./zip.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -19,19 +20,23 @@
     </header>
     <section class="panel" aria-labelledby="upload-heading">
       <div class="panel-header"><h2 id="upload-heading">Convert structures</h2><span class="privacy">100% in your browser</span></div>
-      <label class="dropzone" id="dropzone" for="files">
+      <div class="dropzone" id="dropzone">
         <span class="upload-icon" aria-hidden="true">↑</span>
-        <strong>Choose files or drag them here</strong>
-        <span>One or more .mcstructure files · Up to 128 MiB per file</span>
-        <input id="files" type="file" accept=".mcstructure" multiple>
-      </label>
+        <strong>Drop files or folders here</strong>
+        <span>.mcstructure files up to 128 MiB each</span>
+        <div class="upload-actions">
+          <input id="files" type="file" accept=".mcstructure" aria-label="Choose .mcstructure files" multiple>
+          <button id="choose-folder" class="secondary" type="button">Choose folder</button>
+          <input id="folder" type="file" webkitdirectory multiple hidden>
+        </div>
+      </div>
       <ul id="selection" class="selection" aria-label="Selected files"></ul>
       <div class="actions">
         <button id="convert" disabled>Convert files</button>
         <button id="cancel" class="secondary" hidden>Cancel</button>
         <button id="clear" class="secondary" disabled>Clear</button>
       </div>
-      <p id="status" class="status" role="status" aria-live="polite">Select files to get started.</p>
+      <p id="status" class="status" role="status" aria-live="polite">Select files or a folder to get started.</p>
       <ul id="results" class="results" aria-label="Results"></ul>
       <noscript>Enable JavaScript to convert structures in your browser.</noscript>
     </section>

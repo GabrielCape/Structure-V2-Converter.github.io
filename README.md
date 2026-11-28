@@ -7,7 +7,7 @@ required. Files are processed entirely in the browser using a Web Worker.
 ## Publish on GitHub Pages
 
 1. Upload **the contents of this folder** to the root of your repository:
-   index.html, style.css, app.js, converter.js, worker.js, .nojekyll, and this README.
+   index.html, style.css, app.js, converter.js, worker.js, zip.js, .nojekyll, and this README.
    Place index.html directly in the root to display the site at its main address.
 2. In GitHub, open **Settings → Pages**.
 3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
@@ -23,8 +23,16 @@ Do not upload the old .cjs files, the .cmd launcher, or example structure files.
 ## Usage
 
 Select or drag one or more .mcstructure files, click **Convert files**, and use
-**Download** for each result. You can cancel conversion; completed results remain
-available. Batch conversion processes files sequentially to reduce memory usage.
+**Download** for each result. If you cancel, completed individual downloads stay
+available. Conversion processes structures sequentially to reduce memory usage.
+
+Use **Choose folder** or drag folders onto the drop area to find .mcstructure
+files in all subfolders. After conversion, **Download ZIP** includes the original
+folder paths and other files, with the .mcstructure files replaced by their v2
+versions. Empty subfolders are preserved when the browser exposes them through
+drag and drop or its directory picker. The ZIP is available once all structures
+convert successfully. A ZIP can hold up to 65,534 entries and must be smaller
+than 4 GiB.
 
 Original files are not modified. Nothing is uploaded to the Internet. There are
 no analytics, remote fonts, CDNs, or third-party dependencies. A modern browser
@@ -55,3 +63,4 @@ in a copy of your world with any required addons enabled.
 
 - [Configure GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [Compression Streams specification](https://compression.spec.whatwg.org/)
+- [ZIP File Format Specification](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
